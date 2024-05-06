@@ -1,14 +1,14 @@
-# Comprehensive JSON Configuration Guide for IP Allow List Management
+# Configuration Guide for Conditional Access Control
 
-Welcome to the detailed guide on creating JSON configurations for effectively managing IP allow lists on our platform. This documentation is designed to help you understand how to craft a JSON configuration for adding or deleting IP addresses from allow lists using our API, ensuring secure and efficient access control.
+Welcome to the detailed guide on creating JSON configurations for effectively managing IP/MAC allow lists on our platform. This documentation is designed to help you understand how to craft a JSON configuration for adding or deleting IP/MAC addresses from allow lists using our API, ensuring secure and efficient access control.
 
 ## **Introduction**
 
-Our platform provides a flexible way to manage IP allow lists by allowing users to create custom JSON configurations. These configurations can specify actions to add or delete IP addresses based on dynamic user information and environmental variables. Whether you're using REST or GraphQL APIs, this guide will assist you in setting up your configuration accurately.
+Our platform provides a flexible way to manage IP/MAC allow lists by allowing users to create custom JSON configurations. These configurations can specify actions to add or delete IP/MAC addresses based on dynamic user information and environmental variables. Whether you're using REST or GraphQL APIs, this guide will assist you in setting up your configuration accurately.
 
 ## **JSON Configuration Structure**
 
-The heart of managing IP allow lists is the JSON configuration you create. This JSON outlines the criteria and actions for adding or removing entries from the allow list, tailored to specific events or criteria like user information changes.
+The heart of managing allow lists is the JSON configuration you create. This JSON outlines the criteria and actions for adding or removing entries from the allow list, tailored to specific events or criteria like user information changes.
 
 ### **Example of a Complete JSON Configuration**
 
@@ -77,7 +77,7 @@ The **`selector`** field is only used when an internal action is used to determi
 
 ### **Configuring Authentication**
 
-To ensure secure communication with external services, you may need to authenticate your requests by obtaining a token from an identity provider. This step is crucial when your actions—such as adding or deleting IP addresses—require authenticated access. Our platform accommodates this through the **`auth`** component, specifically designed for REST requests at the moment.
+To ensure secure communication with external services, you may need to authenticate your requests by obtaining a token from an identity provider. This step is crucial when your actions—such as adding or deleting IP/MAC addresses—require authenticated access. Our platform accommodates this through the **`auth`** component, specifically designed for REST requests at the moment.
 
 ### How It Works
 
@@ -143,11 +143,11 @@ After configuring the **`auth`** component as previously described, you can inco
 
 ### **Configuring Add and Delete Actions**
 
-Actions define how to respond to changes. They can be specified for adding or deleting IP addresses from the allow list.
+Actions define how to respond to changes. They can be specified for adding or deleting IP/MAC addresses from the allow list.
 
 ### Add Action
 
-The **`add_action`** section specifies how to add an IP address to the allow list. It can be configured for REST or GraphQL API calls, each with its unique properties:
+The **`add_action`** section specifies how to add an IP/MAC address to the allow list. It can be configured for REST or GraphQL API calls, each with its unique properties:
 
 - **REST Configuration** involves specifying the request type (e.g., PATCH), the endpoint URL, headers (including authorization and content type), and the body of the request which contains the data to be sent.
 - **GraphQL Configuration** requires setting the type of operation (Mutation or Query), the endpoint URL, headers, the GraphQL query or mutation, and variables that will be passed with the query.
