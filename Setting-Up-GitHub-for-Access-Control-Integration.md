@@ -37,7 +37,10 @@ You'll need to know the name of your GitHub Enterprise organization to complete 
 
 1. Log in to [GitHub](https://github.com).
 2. In the upper-right corner, click your profile photo, then select **Your organizations**.
+![image](https://github.com/user-attachments/assets/dfd6117e-173a-4886-9e46-0c6e5beb3518)
+
 3. A list of organizations you belong to will appear. Note down the name of the organization you intend to integrate.
+![Screenshot 2024-08-13 at 2 34 17 PM](https://github.com/user-attachments/assets/520f3997-c0c4-425b-9835-ae9f5a748bc3)
 
 ## Step 3: Configure the Integration in Edamame Dashboard
 
