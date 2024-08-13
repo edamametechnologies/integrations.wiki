@@ -32,13 +32,28 @@ To enable our system to communicate with the Azure APIs, you need to register an
 To enable the necessary access, configure the following permissions:
 
 1. In your newly registered application, go to **Manage** and **API Permissions** in the left sidebar.
+![Screenshot 2024-08-13 at 5 23 58 PM](https://github.com/user-attachments/assets/791a5447-e4d9-4a5a-a84a-4dc5cd64a4b8)
+
 2. Click **Add a permission**.
-3. Select **Microsoft Graph** and then choose **Application permissions**.
-4. Add the following permissions:
+![Screenshot 2024-08-13 at 5 24 13 PM](https://github.com/user-attachments/assets/bf405fd6-c50c-4a90-b63b-6ff83fb180ef)
+
+3. Select **Microsoft Graph** 
+![Screenshot 2024-08-13 at 5 24 34 PM](https://github.com/user-attachments/assets/1e455208-94a9-4508-bdb4-f01b5051af60)
+
+4. Then choose **Application permissions**.
+![Screenshot 2024-08-13 at 5 25 09 PM](https://github.com/user-attachments/assets/6117c8aa-81fd-4e69-9ae0-e9f77d79178d)
+
+5. Add the following permissions:
     - **Policy.Read.All**
+![Screenshot 2024-08-13 at 5 25 47 PM](https://github.com/user-attachments/assets/44a426a9-b660-4506-9c63-6bad8d9f4b78)
+
     - **Policy.ReadWrite.ConditionalAccess**
-5. Click **Add permissions**.
-6. Click **Grant admin consent for [your organization]** to apply the permissions.
+![Screenshot 2024-08-13 at 5 26 01 PM](https://github.com/user-attachments/assets/545710a3-ee1d-4128-81a7-c7e31641f027)
+
+6. Click **Add permissions**.
+7. Click **Grant admin consent for [your organization]** to apply the permissions.
+![Screenshot 2024-08-13 at 5 26 38 PM](https://github.com/user-attachments/assets/82f28115-8799-4a31-abc6-3b5fdfb61abe)
+
 
 ## Step 3: Generate a Client Secret
 
