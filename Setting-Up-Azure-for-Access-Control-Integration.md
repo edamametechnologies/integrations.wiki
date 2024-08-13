@@ -31,7 +31,7 @@ To enable our system to communicate with the Azure APIs, you need to register an
 
 To enable the necessary access, configure the following permissions:
 
-1. In your newly registered application, go to **API Permissions** in the left sidebar.
+1. In your newly registered application, go to **Manage** and **API Permissions** in the left sidebar.
 2. Click **Add a permission**.
 3. Select **Microsoft Graph** and then choose **Application permissions**.
 4. Add the following permissions:
