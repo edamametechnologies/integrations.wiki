@@ -1,5 +1,3 @@
-# Configuration Guide for Conditional Access Control
-
 Welcome to the detailed guide on creating JSON configurations for effectively managing IP/MAC allow lists on our platform. This documentation is designed to help you understand how to craft a JSON configuration for adding or deleting IP/MAC addresses from allow lists using our API, ensuring secure and efficient access control.
 
 ## **Introduction**
