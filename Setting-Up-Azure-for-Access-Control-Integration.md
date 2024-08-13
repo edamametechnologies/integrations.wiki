@@ -15,10 +15,15 @@ Before starting, ensure that you meet the following requirements:
 To enable our system to communicate with the Azure APIs, you need to register an application in Azure Active Directory.
 
 1. Log in to the [Azure Portal](https://portal.azure.com).
-2. In the left sidebar, select **Azure Active Directory**.
-3. Click on **App registrations** in the left-hand menu.
-4. Select **New registration**.
+2. In the search bar, select **Microsoft Entra ID**.
+![Screenshot 2024-08-13 at 4 58 16 PM](https://github.com/user-attachments/assets/508e3b4a-39cd-41c5-aed7-47de4beab164)
+
+3. Click on the button **Add** and **App registrations**.
+![Screenshot 2024-08-13 at 4 59 17 PM](https://github.com/user-attachments/assets/d9c3329e-df67-4e46-8f2e-684270eed4ee)
+
 5. Provide a name for your application (e.g., “EDAMAME Security IP CAC”) and select the supported account types.
+![Screenshot 2024-08-13 at 4 59 44 PM](https://github.com/user-attachments/assets/c77998e5-2437-4df3-ac63-0c151b599755)
+
 6. Under **Redirect URI (optional)**, you can leave it blank or set it as needed for your application.
 7. Click **Register**.
 
