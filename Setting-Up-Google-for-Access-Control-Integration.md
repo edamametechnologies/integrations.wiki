@@ -1,0 +1,81 @@
+## Overview
+
+This guide will walk you through the steps to configure Google Cloud for use with our access control system, specifically focusing on setting up IP whitelists.
+
+## Prerequisites
+
+Before starting, ensure that you meet the following requirements:
+
+- **Google Cloud Project**: You need access to a Google Cloud project where you have the necessary permissions to create and manage resources.
+- **Admin Access**: Administrative privileges within the Google Cloud project and Google Workspace.
+
+## Step 1: Create a Google Cloud Project
+1. Log in to the Google Cloud Console: Visit Google Cloud Console.
+2. Create a New Project: Click on the project dropdown at the top of the page.
+3. Select New Project.
+4. Enter a project name, choose a billing account, and click Create.
+
+## Step 2: Enable the Access Context Manager API
+1. Navigate to the API Library: In the Google Cloud Console, go to the Navigation menu > APIs & Services > Library.
+2. Enable the API: Search for Access Context Manager API. Click on it and then click Enable.
+
+## Step 3: Create a Service Account with the Access Context Manager Editor Role
+1. Create a Service Account: Go to IAM & Admin > Service Accounts. Click Create Service Account. Provide a name and description, then click Create and Continue. Take note of the associated **Client Email**.
+2. Assign the Role: In the Role dropdown, select Access Context Manager Editor. Click Done. 
+3. Create a Key: Click on the newly created service account.
+4. Go to the Keys tab and click Add Key > Create New Key.
+5. Choose JSON and save the key file securely. You will need to use the **Private Key** in the JSON and **Client Email** later.
+
+## Step 4: Bind the Service Account to Your Organization
+1. Open a Cloud Shell: In the Google Cloud Console, click the Activate Cloud Shell button.
+2. Run the Following Command: To allow the service account to manage resources beyond the project scope, run:
+```bash 
+gcloud organizations add-iam-policy-binding [ORGANIZATION_ID] --member=serviceAccount:[SERVICE_ACCOUNT_EMAIL] --role=roles/accesscontextmanager.policyEditor
+```
+Replace [ORGANIZATION_ID] with your organization ID and [SERVICE_ACCOUNT_EMAIL] with your service account **Client Email**.
+
+## Step 5: Create a Basic Access Level with a Dummy IP
+
+1. Navigate to Access Levels: Visit the Google Admin Console and go to Security > Context-Aware Access > Access Levels.
+2. Create a New Access Level: Click Create Access Level.
+3. Name and take note of the **Access Level** (e.g., "edamame_security_ip").
+4. Add a dummy IP subnet like 8.8.8.8/32.
+5. Click Create and save the internal name (e.g., "edamame_security_ip_cac_n7e4mpvg").
+
+## Step 6: Assign the Access Level to an Organizational Unit
+
+1. Create or Select an Organizational Unit: In the Google Admin Console, go to Directory > Organizational Units. Either create a new OU or select an existing one.
+2. Assign Users: Assign the relevant users to this OU.
+3. Apply the Access Level: Go to Security > Context-Aware Access > Access Levels. Assign the created Access Level to the OU. 
+
+## Step 7: Retrieve **Policy ID** Information
+
+1. Get Your Organization ID: Open a Cloud Shell and run:
+```bash
+gcloud organizations list
+```
+2. Note the ID corresponding to your organization.
+3. List Access Policies: In the Cloud Shell, run:
+```bash
+gcloud access-context-manager policies list --organization=[ORGANIZATION_ID]
+```
+4. Note the **Policy ID**.
+
+
+## Step 8: Configure the Integration in EDAMAME Hub
+
+1. Visit the [EDAMAME Hub](https://hub.edamame.tech).
+2. Select your domain.
+3. Navigate to the **Access Control** section.
+4. Click on the **Integrations** tab.
+5. Locate the Google integration and click **Set Up**.
+6. Enter the **Policy ID**, **Access Level**, **Private Key**, and **Client Email** obtained in previous steps.
+7. Click **Create Integration**.
+8. If the credentials are correct, the integration will be successfully established.
+
+## Final Step: Create Conditional Access Rules in EDAMAME Hub
+
+With the integration now set up, you can proceed to create conditional access rules to secure your environment.
+
+## Notes
+Google endpoints are now in IPv6, this means that if the device running the EDAMAME app or CLI is behind an IPv6 router, the access control will drive access for each devices individually even if the router is configured with IPv4 NAT.

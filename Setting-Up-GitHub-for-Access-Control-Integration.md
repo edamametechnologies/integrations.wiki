@@ -42,9 +42,9 @@ You'll need to know the name of your GitHub Enterprise organization to complete 
 3. A list of organizations you belong to will appear. Note down the name of the organization you intend to integrate.
 ![Screenshot 2024-08-13 at 2 34 17 PM](https://github.com/user-attachments/assets/520f3997-c0c4-425b-9835-ae9f5a748bc3)
 
-## Step 3: Configure the Integration in Edamame Dashboard
+## Step 3: Configure the Integration in EDAMAME Hub
 
-1. Visit the [Edamame Dashboard](https://hub.edamame.tech).
+1. Visit the [EDAMAME Hub](https://hub.edamame.tech).
 2. Select your domain.
 3. Navigate to the **Access Control** section.
 <img width="1122" alt="Screenshot 2024-08-13 at 2 23 06 PM" src="https://github.com/user-attachments/assets/b28e1be2-f378-4e65-87f3-4d277cf82e8a">
@@ -62,7 +62,7 @@ You'll need to know the name of your GitHub Enterprise organization to complete 
 
 
 ## Step 4: Activate the IP Allow List
-To enhance security, you need to activate the IP allow list for your GitHub organization.
+In order to enforce compliance, activate the IP allow list for your GitHub organization.
 
 1. Go to the Settings of your organization on GitHub.
 <img width="1119" alt="Screenshot 2024-08-13 at 2 26 12 PM" src="https://github.com/user-attachments/assets/ef989a41-2357-40f4-ae4b-976421e00524">
@@ -76,6 +76,6 @@ To enhance security, you need to activate the IP allow list for your GitHub orga
 <img width="1123" alt="Screenshot 2024-08-13 at 2 27 15 PM" src="https://github.com/user-attachments/assets/c848fada-9d2a-418f-aab8-bb25c6f6b96a">
 
 
-## Final Step: Create Conditional Access Rules
+## Final Step: Create Conditional Access Rules in EDAMAME Hub 
 
-With the GitHub integration now set up, you can proceed to create conditional access rules to secure your environment.
+With the integration now set up, you can proceed to create conditional access rules to secure your environment.
