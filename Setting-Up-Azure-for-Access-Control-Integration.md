@@ -58,10 +58,16 @@ To enable the necessary access, configure the following permissions:
 ## Step 3: Generate a Client Secret
 
 1. In your newly registered application, go to **Certificates & secrets** in the left sidebar.
+![Screenshot 2024-08-13 at 5 37 36 PM](https://github.com/user-attachments/assets/9062ae26-9321-4aa5-a90a-7d2d5d12eeee)
+
 2. Click on **New client secret**.
+![Screenshot 2024-08-13 at 5 38 10 PM](https://github.com/user-attachments/assets/3a515d3d-9d55-4bd4-ab4a-11a0b9b3e46a)
+
 3. Add a description and choose the expiration period for the secret.
 4. Click **Add**.
 5. Copy the generated secret value immediately and keep it secure, as it will not be displayed again.
+![Screenshot 2024-08-13 at 5 38 33 PM](https://github.com/user-attachments/assets/9be496db-df2d-4839-88eb-33a415ff4673)
+
 
 ## Step 4: Retrieve Your Azure Subscription ID and Tenant ID
 
