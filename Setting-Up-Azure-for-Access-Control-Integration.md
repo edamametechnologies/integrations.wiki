@@ -100,7 +100,7 @@ Create a trusted named location to be used in your conditional access policy.
 
 If Security Defaults are enabled, you need to disable them to set up Conditional Access policies.
 
-1. Go to **Azure Active Directory** in the left sidebar.
+1. Go back to **Microsoft Entra ID**.
 2. Select **Properties** under **Manage**.
 3. Click **Manage Security Defaults** at the bottom of the page.
 4. Set **Enable Security Defaults** to **No**.
@@ -110,16 +110,28 @@ If Security Defaults are enabled, you need to disable them to set up Conditional
 
 Now, create a Conditional Access policy to control access based on the trusted IP location.
 
-1. Go to **Azure Active Directory** in the left sidebar.
+1. Go back to **Microsoft Entra ID**.
 2. Select **Security** > **Conditional Access**.
+![Screenshot 2024-08-14 at 2 43 27 PM](https://github.com/user-attachments/assets/7c70ac41-8166-4140-8cc4-3613a62338b3)
+
 3. Click **New policy**.
+![Screenshot 2024-08-14 at 2 43 42 PM](https://github.com/user-attachments/assets/4ed44b87-226b-4515-b45d-dff79f13bf27)
+
 4. Provide a name for the policy.
 5. Under **Assignments**:
     - **Users and groups**: Select the user(s) or group(s) this policy will apply to (e.g., jdoe@acme.cpm).
+![Screenshot 2024-08-14 at 2 45 30 PM](https://github.com/user-attachments/assets/3dbf74e1-e2a1-4da7-97fb-e7275b5011dc)
+
     - **Cloud apps or actions**: Select **Select apps** and choose the specific apps (e.g., Microsoft Teams).
+![Screenshot 2024-08-14 at 2 46 13 PM](https://github.com/user-attachments/assets/1625fb42-1e39-4ef7-a716-d2a582512ad2)
+
     - **Conditions**: Set **Locations** to include the trusted location you created earlier.
+![Screenshot 2024-08-14 at 2 46 53 PM](https://github.com/user-attachments/assets/db15cee3-54a0-4893-a9d6-9ae7f0d25367)
+
 6. Under **Access controls**:
-    - **Grant**: Select **Grant access**
+    - **Grant**: Select **Block access**
+![Screenshot 2024-08-14 at 2 47 49 PM](https://github.com/user-attachments/assets/2f29403a-2b64-45f2-8e66-489d0c3931d6)
+
 7. Click **Create** to save the policy.
 
 ## Step 8: Configure the Integration in EDAMAME Hub
