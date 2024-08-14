@@ -82,9 +82,16 @@ You'll need to know your Azure Client ID and Tenant ID to complete the integrati
 
 Create a trusted named location to be used in your conditional access policy.
 
-1. Go to **Azure Active Directory** in the left sidebar.
-2. Select **Security** > **Conditional Access** > **Named locations**.
-3. Click **New location**.
+1. Go back to **Microsoft Entra ID**.
+2. Select **Security**.
+![Screenshot 2024-08-14 at 12 33 48 PM](https://github.com/user-attachments/assets/52b9e63c-b64d-4955-9477-140416c19453)
+
+3. Click **Named locations**.
+![Screenshot 2024-08-14 at 12 34 05 PM](https://github.com/user-attachments/assets/c3312cc7-9303-44b0-94c2-2ef8f64ef4cc)
+
+3. Click **IP ranges location**.
+![Screenshot 2024-08-14 at 12 35 50 PM](https://github.com/user-attachments/assets/c3d83390-6f9b-4ff2-bf5d-38109e45830a)
+
 4. Provide a name for the location (e.g., “EDAMAME Security IP CAC - Trusted”).
 5. Add a dummy IP address (e.g., `192.168.1.1/32`).
 6. Click **Create**.
