@@ -69,15 +69,14 @@ To enable the necessary access, configure the following permissions:
 ![Screenshot 2024-08-13 at 5 38 33 PM](https://github.com/user-attachments/assets/9be496db-df2d-4839-88eb-33a415ff4673)
 
 
-## Step 4: Retrieve Your Azure Subscription ID and Tenant ID
+## Step 4: Retrieve Your Azure Client ID and Tenant ID
 
-You'll need to know your Azure Subscription ID and Tenant ID to complete the integration.
+You'll need to know your Azure Client ID and Tenant ID to complete the integration.
 
-1. Go to **Azure Active Directory** in the left sidebar.
-2. Under **Manage**, select **Properties**.
-3. Note down your **Tenant ID**.
-4. Navigate to **Subscriptions** in the left sidebar.
-5. Select your subscription and note down the **Subscription ID**.
+1. Go back to the overview of your app.
+2. From the overview page note down your **Tenant ID** and **Client id**.
+![Screenshot 2024-08-14 at 12 00 05 PM](https://github.com/user-attachments/assets/adc3bea3-d106-45ce-8ce2-dc8e457942b7)
+
 
 ## Step 5: Create a Trusted Named Location
 
