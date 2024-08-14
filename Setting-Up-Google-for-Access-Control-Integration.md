@@ -20,8 +20,14 @@ Before starting, ensure that you meet the following requirements:
 4. Enter a project name, choose a billing account, and click Create.
 
 ## Step 2: Enable the Access Context Manager API
-1. Navigate to the API Library: In the Google Cloud Console, go to the Navigation menu > APIs & Services > Library.
+1. Navigate to the API Library: In the Google Cloud Console, go to the Navigation menu > APIs & Services.
+![Screenshot 2024-08-14 at 5 17 07 PM](https://github.com/user-attachments/assets/e880f51f-d303-4df4-a365-2835f8649b4f)
+
+2. Go to the **Library** tab
+![Screenshot 2024-08-14 at 5 18 10 PM](https://github.com/user-attachments/assets/09a3ede5-2422-4046-9e90-30839bda3533)
+
 2. Enable the API: Search for Access Context Manager API. Click on it and then click Enable.
+![Screenshot 2024-08-14 at 5 18 47 PM](https://github.com/user-attachments/assets/fb9a7155-b04c-4bf8-8b4e-336c61bb196e)
 
 ## Step 3: Create a Service Account with the Access Context Manager Editor Role
 1. Create a Service Account: Go to IAM & Admin > Service Accounts. Click Create Service Account. Provide a name and description, then click Create and Continue. Take note of the associated **Client Email**.
