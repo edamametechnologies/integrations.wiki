@@ -10,9 +10,13 @@ Before starting, ensure that you meet the following requirements:
 - **Admin Access**: Administrative privileges within the Google Cloud project and Google Workspace.
 
 ## Step 1: Create a Google Cloud Project
-1. Log in to the Google Cloud Console: Visit Google Cloud Console.
+1. Log in to the [Google Cloud Project](https://console.cloud.google.com/).
 2. Create a New Project: Click on the project dropdown at the top of the page.
+![Screenshot 2024-08-14 at 5 14 10 PM](https://github.com/user-attachments/assets/262ad157-08f8-4b8d-af55-f868e2259f53)
+
 3. Select New Project.
+![Screenshot 2024-08-14 at 5 14 28 PM](https://github.com/user-attachments/assets/48e45fad-193d-4e4b-9de6-6dad22c25ff3)
+
 4. Enter a project name, choose a billing account, and click Create.
 
 ## Step 2: Enable the Access Context Manager API
