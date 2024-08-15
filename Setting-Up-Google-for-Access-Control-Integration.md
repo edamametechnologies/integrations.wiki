@@ -26,15 +26,30 @@ Before starting, ensure that you meet the following requirements:
 2. Go to the **Library** tab
 ![Screenshot 2024-08-14 at 5 18 10 PM](https://github.com/user-attachments/assets/09a3ede5-2422-4046-9e90-30839bda3533)
 
-2. Enable the API: Search for Access Context Manager API. Click on it and then click Enable.
+3. Enable the API: Search for Access Context Manager API. Click on it and then click Enable.
 ![Screenshot 2024-08-14 at 5 18 47 PM](https://github.com/user-attachments/assets/fb9a7155-b04c-4bf8-8b4e-336c61bb196e)
 
 ## Step 3: Create a Service Account with the Access Context Manager Editor Role
-1. Create a Service Account: Go to IAM & Admin > Service Accounts. Click Create Service Account. Provide a name and description, then click Create and Continue. Take note of the associated **Client Email**.
-2. Assign the Role: In the Role dropdown, select Access Context Manager Editor. Click Done. 
-3. Create a Key: Click on the newly created service account.
-4. Go to the Keys tab and click Add Key > Create New Key.
-5. Choose JSON and save the key file securely. You will need to use the **Private Key** in the JSON and **Client Email** later.
+1. Create a Service Account: Go to IAM & Admin > Service Accounts.
+![Screenshot 2024-08-15 at 8 51 59 PM](https://github.com/user-attachments/assets/b79af494-32c0-4daa-a8f3-948d1a3115de)
+
+2.Click Create Service Account. Provide a name and description, then click Create and Continue. Take note of the associated **Client Email**.
+![Screenshot 2024-08-15 at 8 52 18 PM](https://github.com/user-attachments/assets/ee3dd7ef-2b42-4980-b519-6218e50d102c)
+![Screenshot 2024-08-15 at 8 52 48 PM](https://github.com/user-attachments/assets/91475acc-4f75-4c4c-ac16-4f6ae5de30f7)
+
+3. Assign the Role: In the Role dropdown, select Access Context Manager Editor. Click Done. 
+![Screenshot 2024-08-15 at 8 53 07 PM](https://github.com/user-attachments/assets/88d9e665-8d7f-486d-aed3-e288cee98e50)
+
+4. Create a Key: Click on the newly created service account.
+![Screenshot 2024-08-15 at 8 53 34 PM](https://github.com/user-attachments/assets/1747df0b-da1b-4c4c-b4ad-077f6ec0be1a)
+
+5. Go to the Keys tab and click Add Key > Create New Key.
+![Screenshot 2024-08-15 at 8 53 53 PM](https://github.com/user-attachments/assets/c3a7d8df-0ae2-41e0-8480-76f467915576)
+![image](https://github.com/user-attachments/assets/7e3b6867-5798-42f2-81c6-d402999566c5)
+
+6. Choose JSON and save the key file securely. You will need to use the **Private Key** in the JSON and **Client Email** later.
+![Screenshot 2024-08-15 at 8 54 35 PM](https://github.com/user-attachments/assets/83fa77be-8225-444f-acb0-e1a09351abdb)
+
 
 ## Step 4: Bind the Service Account to Your Organization
 1. Open a Cloud Shell: In the Google Cloud Console, click the Activate Cloud Shell button.
