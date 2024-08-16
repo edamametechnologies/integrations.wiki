@@ -123,6 +123,7 @@ gcloud organizations list
 gcloud access-context-manager policies list --organization=[ORGANIZATION_ID]
 ```
 4. Note the **Policy ID**.
+![Screenshot 2024-08-16 at 4 07 54 PM](https://github.com/user-attachments/assets/11115a46-ce0e-4ee1-afe7-f658ab47cfc9)
 
 
 ## Step 8: Configure the Integration in EDAMAME Hub
