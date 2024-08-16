@@ -12,12 +12,14 @@ Before starting, ensure that you meet the following requirements:
 ## Step 1: Create a Google Cloud Project
 1. Log in to the [Google Cloud Project](https://console.cloud.google.com/).
 2. Create a New Project: Click on the project dropdown at the top of the page.
-![Screenshot 2024-08-14 at 5 14 10 PM](https://github.com/user-attachments/assets/262ad157-08f8-4b8d-af55-f868e2259f53)
+![Screenshot 2024-08-16 at 2 16 56 PM](https://github.com/user-attachments/assets/0b79af70-e295-4a4d-972f-55a94696f6b0)
 
 3. Select New Project.
-![Screenshot 2024-08-14 at 5 14 28 PM](https://github.com/user-attachments/assets/48e45fad-193d-4e4b-9de6-6dad22c25ff3)
+![Screenshot 2024-08-16 at 2 17 22 PM](https://github.com/user-attachments/assets/a2587d83-0304-484d-8b55-00d579488824)
 
-4. Enter a project name, choose a billing account, and click Create.
+4. Enter a project name, choose a billing account, and click Create. (Do not forget to link your project to an organization)
+![Screenshot 2024-08-16 at 2 17 59 PM](https://github.com/user-attachments/assets/6b454d0f-62f6-4aea-89a9-c2faddbb2179)
+
 
 ## Step 2: Enable the Access Context Manager API
 1. Navigate to the API Library: In the Google Cloud Console, go to the Navigation menu > APIs & Services.
@@ -58,6 +60,7 @@ Before starting, ensure that you meet the following requirements:
 gcloud organizations add-iam-policy-binding [ORGANIZATION_ID] --member=serviceAccount:[SERVICE_ACCOUNT_EMAIL] --role=roles/accesscontextmanager.policyEditor
 ```
 Replace [ORGANIZATION_ID] with your organization ID and [SERVICE_ACCOUNT_EMAIL] with your service account **Client Email**.
+![Screenshot 2024-08-16 at 2 21 03 PM](https://github.com/user-attachments/assets/6e32cc42-2b14-4cfc-b846-52bee283bcce)
 
 ## Step 5: Create a Basic Access Level with a Dummy IP
 
