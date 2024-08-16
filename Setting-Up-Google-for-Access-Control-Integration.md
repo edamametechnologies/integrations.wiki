@@ -59,8 +59,13 @@ Before starting, ensure that you meet the following requirements:
 ```bash 
 gcloud organizations add-iam-policy-binding [ORGANIZATION_ID] --member=serviceAccount:[SERVICE_ACCOUNT_EMAIL] --role=roles/accesscontextmanager.policyEditor
 ```
-Replace [ORGANIZATION_ID] with your organization ID and [SERVICE_ACCOUNT_EMAIL] with your service account **Client Email**.
 ![Screenshot 2024-08-16 at 2 21 03 PM](https://github.com/user-attachments/assets/6e32cc42-2b14-4cfc-b846-52bee283bcce)
+
+Replace [ORGANIZATION_ID] with your organization ID and [SERVICE_ACCOUNT_EMAIL] with your service account **Client Email**.
+To get the organization ID you can open a Cloud Shell and run:
+```bash
+gcloud organizations list
+```
 
 ## Step 5: Create a Basic Access Level with a Dummy IP
 
