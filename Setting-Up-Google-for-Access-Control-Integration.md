@@ -88,9 +88,28 @@ gcloud organizations list
 
 ## Step 6: Assign the Access Level to an Organizational Unit
 
-1. Create or Select an Organizational Unit: In the Google Admin Console, go to Directory > Organizational Units. Either create a new OU or select an existing one.
-2. Assign Users: Assign the relevant users to this OU.
-3. Apply the Access Level: Go to Security > Context-Aware Access > Access Levels. Assign the created Access Level to the OU. 
+1. Create or Select an Organizational Unit: In the Google Admin Console, go to Directory > Users > Organizational Units. Either create a new OU or select an existing one.
+![Screenshot 2024-08-16 at 3 41 27 PM](https://github.com/user-attachments/assets/6f0ccf3f-0139-43bb-ba95-409e2b811ec6)
+![Screenshot 2024-08-16 at 3 41 40 PM](https://github.com/user-attachments/assets/365761c4-73e6-4cbd-be0a-73ed6467a251)
+
+2. Now associate the user(s) that you want to apply the access control in the Organizational Unit.
+![Screenshot 2024-08-16 at 3 43 12 PM](https://github.com/user-attachments/assets/852ea440-39e2-4bdd-b547-62c5ffbdee20)
+![Screenshot 2024-08-16 at 3 43 25 PM](https://github.com/user-attachments/assets/4d92c275-6a9c-4a78-99ad-43fcbc41c261
+![Screenshot 2024-08-16 at 3 43 37 PM](https://github.com/user-attachments/assets/7655bb73-7dbf-40fb-9c3e-83bec36e9bec)
+)
+
+3.Now you need to set the application(s) and the Access level to the Organizational Unit: Go to Security > Access and data control > Context-Aware Access.
+![Screenshot 2024-08-16 at 3 59 53 PM](https://github.com/user-attachments/assets/d4d2e872-d15d-49d0-ac33-27413d5e41d8)
+![Screenshot 2024-08-16 at 4 00 05 PM](https://github.com/user-attachments/assets/337b21f8-1bc7-4df2-830c-ae424b3d7683)
+First select your Organizational Unit
+![Screenshot 2024-08-16 at 4 00 17 PM](https://github.com/user-attachments/assets/e8ed75da-6ba7-4be7-b469-698c93947cb8)
+Select the app
+![Screenshot 2024-08-16 at 4 00 43 PM](https://github.com/user-attachments/assets/fc6ab99b-b1a0-4ed3-9499-c15c238b91f0)
+Select the Access levels
+![Screenshot 2024-08-16 at 4 01 14 PM](https://github.com/user-attachments/assets/5ad015b0-2df1-4494-a3e9-132065bcc664)
+Make a try before activating the access level
+![Screenshot 2024-08-16 at 4 02 11 PM](https://github.com/user-attachments/assets/86602f58-51f3-4a02-b384-b086d4577d21)
+![Screenshot 2024-08-16 at 4 03 17 PM](https://github.com/user-attachments/assets/6a485997-47ec-41c6-805d-e931788387c6)
 
 ## Step 7: Retrieve **Policy ID** Information
 
