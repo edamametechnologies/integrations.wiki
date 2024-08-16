@@ -69,10 +69,21 @@ gcloud organizations list
 
 ## Step 5: Create a Basic Access Level with a Dummy IP
 
-1. Navigate to Access Levels: Visit the Google Admin Console and go to Security > Context-Aware Access > Access Levels.
+1. Navigate to Access Levels: Visit the [Google Admin Console](https://admin.google.com) and go to Security > Context-Aware Access > Access Levels.
+![Screenshot 2024-08-16 at 2 29 36 PM](https://github.com/user-attachments/assets/5d82d3a0-b75e-4b02-aa11-c3f985ffbec9)
+
 2. Create a New Access Level: Click Create Access Level.
+![Screenshot 2024-08-16 at 2 29 55 PM](https://github.com/user-attachments/assets/4193b9d5-1de2-4d9f-9afa-0508ecb74e74)
+![Screenshot 2024-08-16 at 2 30 10 PM](https://github.com/user-attachments/assets/77074691-1aa7-443a-9f16-7b793f944f44)
+
 3. Name and take note of the **Access Level** (e.g., "edamame_security_ip").
-4. Add a dummy IP subnet like 8.8.8.8/32.
+![Screenshot 2024-08-16 at 2 32 09 PM](https://github.com/user-attachments/assets/0ad7d6e9-d457-436d-b1fd-56d12de329bb)
+
+4. Add a Basic context condition IP subnet like with a dummy ip for now: 8.8.8.8/32.
+![Screenshot 2024-08-16 at 2 32 35 PM](https://github.com/user-attachments/assets/74a0e167-01d3-476a-b793-cbcc4827bee1)
+![Screenshot 2024-08-16 at 2 32 51 PM](https://github.com/user-attachments/assets/f1d940bf-2dd7-441e-a5f8-71ce5a33cf1d)
+![Screenshot 2024-08-16 at 2 33 21 PM](https://github.com/user-attachments/assets/4a5e3949-d95d-481a-949e-c140861e46e0)
+
 5. Click Create and save the internal name (e.g., "edamame_security_ip_cac_n7e4mpvg").
 
 ## Step 6: Assign the Access Level to an Organizational Unit
