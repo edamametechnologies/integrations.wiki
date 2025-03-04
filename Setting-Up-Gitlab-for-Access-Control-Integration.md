@@ -6,7 +6,7 @@ This guide will walk you through the steps to configure Gitlab for use with our 
 Before starting, ensure that you meet the following requirements:
 
 - **Gitlab Premium or Ultimate Account**: IP allow lists are available only for organizations using Premium or Ultimate.
-- **Admin Access**: You must have administrative privileges in the GitHub Enterprise account.
+- **Admin Access**: You must have administrative privileges in the Gitlab group.
 
 ## Step 1: Create a Personal Access Token
 
