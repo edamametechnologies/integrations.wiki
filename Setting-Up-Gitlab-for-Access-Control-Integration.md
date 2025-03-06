@@ -28,7 +28,7 @@ To enable our system to communicate with the Gitlab API, you need to generate a 
 
 ## Step 2: Retrieve your gitlab organizationName
 
-You'll need to know the id of your Gitlab Group to complete the integration.
+You'll need to know the name of your Gitlab Group to complete the integration.
 
 1. Log in to [Gitlab](https://gitlab.com).
 
