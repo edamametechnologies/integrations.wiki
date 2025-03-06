@@ -26,7 +26,7 @@ To enable our system to communicate with the Gitlab API, you need to generate a 
 5. Select the "api"
 ![Screenshot 2025-03-04 at 9 04 06 PM](https://github.com/user-attachments/assets/cb5235a8-e42b-4700-b567-29630f3bb306)
 
-## Step 2: Retrieve your gitlab organizationID
+## Step 2: Retrieve your gitlab organizationName
 
 You'll need to know the id of your Gitlab Group to complete the integration.
 
