@@ -54,5 +54,8 @@ You'll need to know the id of your Gitlab Group to complete the integration.
 ![Screenshot 2025-03-04 at 9 13 30 PM](https://github.com/user-attachments/assets/269b1b8c-1362-4b8f-85c6-6480965f734c)
 
 6. Select Gitlab and fill with the access token and. the organization name.
-![Screenshot 2025-03-04 at 9 14 15 PM](https://github.com/user-attachments/assets/94d486e7-fd5c-41da-9693-7bdc41e4ac08)
+![Screenshot 2025-03-04 at 9 14 15 PM](https://github.com/user-attachments/assets/94d486e7-fd5c-41da-9693-7bdc41e4ac08)'
+
+7. Associate your conditional access with a policy  
+To add your IP whitelist to GitLab, either create a new policy and directly link it to the GitLab conditional access you just set up, or modify an existing policy to include this conditional access.
 
