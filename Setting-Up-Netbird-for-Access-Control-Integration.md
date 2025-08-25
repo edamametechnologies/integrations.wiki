@@ -1,5 +1,3 @@
-# Netbird Integration with EDAMAME Access Control
-
 ## Overview
 
 This guide provides step-by-step instructions to configure **Netbird** for use with the EDAMAME access control system. Specifically, it covers how to create a Netbird group and integrate it into EDAMAME, ensuring all peers comply with your organization’s policy.
