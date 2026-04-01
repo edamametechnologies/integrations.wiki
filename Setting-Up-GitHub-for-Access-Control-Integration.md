@@ -46,19 +46,16 @@ You'll need to know the name of your GitHub Enterprise organization to complete 
 
 1. Visit the [EDAMAME Hub](https://hub.edamame.tech).
 2. Select your domain.
-3. Navigate to the **Access Control** section.
-<img width="1122" alt="Screenshot 2024-08-13 at 2 23 06 PM" src="https://github.com/user-attachments/assets/b28e1be2-f378-4e65-87f3-4d277cf82e8a">
+3. Navigate to the **Policies** section.
+<img width="1122" alt="Screenshot 2026-04-01 at 6 15 09 PM" src="https://github.com/user-attachments/assets/92aa0076-e50f-4d20-9d1f-f5a8e686a45a" />
 
-4. Click on the **Integrations** tab.
-<img width="1120" alt="Screenshot 2024-08-13 at 2 23 32 PM" src="https://github.com/user-attachments/assets/7d6525e4-14a2-4969-b2e9-d2b44f5af301">
+4. Click on the **Link Conditional access** button.
+<img width="1122" alt="Screenshot 2026-04-01 at 6 16 01 PM" src="https://github.com/user-attachments/assets/a0b2af73-c5a8-419a-bd88-c26b7d1d2f89" />
 
-5. Locate the GitHub integration and click **Set Up**.
-<img width="1122" alt="Screenshot 2024-08-13 at 2 23 50 PM" src="https://github.com/user-attachments/assets/9c39f5e6-0646-4072-be24-672d3d8a34c2">
-
+5. Choose github as Conditional access type.
 6. Enter the personal access token generated in Step 1 and the organization name retrieved in Step 2.
-7. Click **Create Integration**.
+7. Click **Create Conditional access**.
 8. If the token and organization name are correct, the integration will be successfully established.
-<img width="1120" alt="Screenshot 2024-08-13 at 2 24 33 PM" src="https://github.com/user-attachments/assets/a4a55076-6dc0-402e-9bc6-2ffddd3c1870">
 
 
 ## Step 4: Activate the IP Allow List
