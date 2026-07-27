@@ -4,9 +4,39 @@ This guide provides step-by-step instructions to configure **Netbird** for use w
 
 ## Prerequisites
 
-Before proceeding, ensure that you meet the following requirements:
+### On the Netbird side
 
 * **Netbird Domain**: You must have an active Netbird domain where you are assigned as an **administrator**.
+
+### On each managed device
+
+This integration matches devices by their Netbird peer identity, which EDAMAME
+reads from the Netbird client running on the device. Every device you expect to
+appear in the group must therefore satisfy all of the following:
+
+* **The Netbird client is installed** at its default location, and EDAMAME can find
+  it. EDAMAME looks in:
+
+  | Platform | Path |
+  |----------|------|
+  | macOS | `/Applications/NetBird.app/Contents/MacOS/netbird` |
+  | Windows | `C:\Program Files\NetBird\netbird.exe` |
+  | Linux | `netbird` on `PATH` |
+
+* **The device is connected to your Netbird network**, so that Netbird has assigned
+  it a Netbird IP. A client that is installed but disconnected has no IP to report.
+
+* **EDAMAME runs with elevated privileges.** Reading the Netbird peer identity
+  requires talking to the Netbird daemon, which is root-owned. In practice:
+  * On macOS and Windows, the **EDAMAME helper must be installed and running**
+    alongside the EDAMAME Security app.
+  * On Linux and in CI, `edamame_posture` must be running as **root** (which is how
+    the packaged service runs by default).
+
+If any of these is not met, the device reports no Netbird identity and is simply
+left out of the group. This is silent by design — it looks the same as a device
+that has no Netbird client at all — so if a device is compliant in EDAMAME but never
+appears in the Netbird group, work through the list above first.
 
 ---
 
@@ -45,3 +75,26 @@ Before proceeding, ensure that you meet the following requirements:
    * **Group Name** (from Step 1)
 8. Click **Create Integration**.
 9. If the credentials are correct, the integration will be successfully established.
+
+---
+
+## How It Works
+
+Once the integration exists, each compliance change triggers the following sequence:
+
+1. The EDAMAME agent on the device reads the Netbird IP from the local Netbird
+   client and reports it to EDAMAME Hub.
+2. EDAMAME collects the Netbird IPs of every device that currently satisfies your
+   policy.
+3. EDAMAME queries the Netbird API for the full peer list and matches each reported
+   IP to its Netbird peer ID.
+4. EDAMAME rewrites the group's peer list with the resulting set of peer IDs.
+
+Step 4 is a **whole-list replacement**, not an incremental add. Every update pushes
+the complete membership, so any peer you add to this group by hand will be removed on
+the next update. If you need a peer to have permanent access, put it in a separate
+group and reference that group from your policy as well.
+
+A device whose reported IP does not match any peer in your Netbird account is
+skipped. This normally means the device was removed from Netbird, or is reporting a
+stale IP from a previous enrollment.

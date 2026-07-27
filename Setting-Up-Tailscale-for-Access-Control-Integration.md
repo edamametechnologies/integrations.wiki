@@ -6,9 +6,49 @@ This guide provides step-by-step instructions for configuring **Tailscale** with
 
 # Prerequisites
 
-Before you begin, make sure you meet the following requirements:
+## On the Tailscale side
 
 * **Tailscale Domain**: You must have an active Tailscale domain where you are assigned as the **Owner** or **Administrator**.
+* **Device approval enabled** for the tailnet (**Settings > Device management >
+  Device approval**). This integration enforces compliance by authorizing and
+  deauthorizing devices, which is only meaningful when the tailnet requires device
+  approval.
+
+> **Important — this integration acts on your whole tailnet.** Unlike the group-based
+> integrations, EDAMAME does not maintain a membership list here. It walks every
+> device in the tailnet and **deauthorizes any authorized device that EDAMAME has not
+> reported as compliant**. A device that does not run the EDAMAME agent at all is not
+> reported, and will therefore be deauthorized. Before enabling this integration,
+> make sure every device in the tailnet that must stay connected — including servers,
+> subnet routers, exit nodes and CI runners — either runs the EDAMAME agent or is
+> moved out of this tailnet.
+
+## On each managed device
+
+This integration matches devices by their Tailscale node ID, which EDAMAME reads from
+the Tailscale client running on the device. Every device you expect to stay authorized
+must satisfy all of the following:
+
+* **The Tailscale client is installed** at its default location, and EDAMAME can find
+  it. EDAMAME looks in:
+
+  | Platform | Path |
+  |----------|------|
+  | macOS | `/Applications/Tailscale.app/Contents/MacOS/Tailscale` |
+  | Windows | `C:\Program Files\Tailscale\tailscale.exe` |
+  | Linux | `tailscale` on `PATH` |
+
+* **The device is logged in to your tailnet**, so that the client reports a node ID.
+
+* **EDAMAME runs with elevated privileges.** In practice:
+  * On macOS and Windows, the **EDAMAME helper must be installed and running**
+    alongside the EDAMAME Security app.
+  * On Linux and in CI, `edamame_posture` must be running as **root** (which is how
+    the packaged service runs by default).
+
+A device that fails any of these reports no node ID, is treated as not compliant, and
+will be deauthorized. Given the tailnet-wide behaviour described above, verify agent
+coverage across the tailnet before enabling the integration rather than after.
 
 ---
 
@@ -34,6 +74,12 @@ Before you begin, make sure you meet the following requirements:
 4. Copy the token and keep it secure—you will need it in Step 3.
 <img alt="Tailscale Guidde Screenshot (3)" src="https://github.com/user-attachments/assets/423f977e-4299-49c0-bc39-bea88d665c9c" />
 
+> Tailscale API access tokens expire. Note the expiry date shown when you generate the
+> token: once it lapses, EDAMAME can no longer reach the Tailscale API and device
+> authorization stops being updated. Devices keep whatever authorization state they
+> had at that point, so an expired token leaves the tailnet frozen rather than open.
+> Plan to rotate the token in EDAMAME Hub before it expires.
+
 ---
 
 # Step 3: Configure the Integration in EDAMAME Hub
@@ -51,3 +97,24 @@ Before you begin, make sure you meet the following requirements:
    * **Organization Name** (from Step 1)
 8. Click **Create Integration**.
 9. If the credentials are valid, the integration will be successfully established.
+
+---
+
+# How It Works
+
+Once the integration exists, each compliance change triggers the following sequence:
+
+1. The EDAMAME agent on the device reads the Tailscale node ID from the local
+   Tailscale client and reports it to EDAMAME Hub.
+2. EDAMAME collects the node IDs of every device that currently satisfies your policy.
+3. EDAMAME lists every device in the tailnet through the Tailscale API.
+4. For each device, EDAMAME reconciles authorization state: an authorized device that
+   is not in the compliant set is **deauthorized**, and a deauthorized device that is
+   in the compliant set is **re-authorized**.
+
+Because step 4 covers the whole tailnet, a device that EDAMAME does not know about is
+indistinguishable from a device that failed its policy. See the warning under
+*Prerequisites*.
+
+Re-authorization is automatic: once a device returns to compliance, the next update
+restores its access without any manual step in the Tailscale console.
