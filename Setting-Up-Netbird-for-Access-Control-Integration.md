@@ -34,8 +34,11 @@ appear in the group must therefore satisfy all of the following:
     the packaged service runs by default).
 
 If any of these is not met, the device reports no Netbird identity and is simply
-left out of the group. This is silent by design — it looks the same as a device
-that has no Netbird client at all — so if a device is compliant in EDAMAME but never
+left out of the group. **There is no fallback to the device's public IP or MAC
+address:** a Netbird group holds peer IDs, and EDAMAME can only resolve one from
+the overlay IP the client reports, so an address Netbird did not issue is of no
+use here. Being left out is silent by design — it looks the same as a device that
+has no Netbird client at all — so if a device is compliant in EDAMAME but never
 appears in the Netbird group, work through the list above first.
 
 ---

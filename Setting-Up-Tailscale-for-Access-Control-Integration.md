@@ -47,8 +47,10 @@ must satisfy all of the following:
     the packaged service runs by default).
 
 A device that fails any of these reports no node ID, is treated as not compliant, and
-will be deauthorized. Given the tailnet-wide behaviour described above, verify agent
-coverage across the tailnet before enabling the integration rather than after.
+will be deauthorized. **There is no fallback to the device's IP or MAC address** —
+the Tailscale API addresses devices by node ID and by nothing else. Given the
+tailnet-wide behaviour described above, verify agent coverage across the tailnet
+before enabling the integration rather than after.
 
 ---
 

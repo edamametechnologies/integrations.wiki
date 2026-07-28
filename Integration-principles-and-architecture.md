@@ -163,9 +163,25 @@ has to read the identity out of the other vendor's client, which means:
 * the vendor's client must be installed and connected, and
 * the EDAMAME agent must run with elevated privileges to read from it.
 
-A device that fails either requirement is skipped silently — indistinguishable from
-a device that never had the client. That is the first thing to check when devices
-are compliant in EDAMAME but never appear at the provider.
+**There is no fallback to IP or MAC when that identity is missing.** EDAMAME holds
+both for every device, but an enforcement point that addresses devices by its own
+identifier cannot be handed an address it has no way to resolve, so falling back
+would not be a degraded match — it would be no match at all. A device that fails
+either requirement is therefore not addressable, and is left out of whatever set
+EDAMAME writes.
+
+Being left out is not neutral. It costs the device exactly what the container
+grants: omission from a NetBird group, deauthorization from a Tailscale tailnet
+(EDAMAME deauthorizes every authorized device outside the compliant set, so a
+working device is actively kicked off rather than passed over), or an untagged
+device denied by an allow-on-tag Netskope policy.
+
+Design a new integration in this family the same way. Failing towards denial is
+the property to preserve: a device EDAMAME cannot vouch for must not stay
+authorized because the agent went quiet. The price is that the symptom is
+indistinguishable from a device that never had the client, which is the first
+thing to check when devices are compliant in EDAMAME but never appear at the
+provider.
 
 The container varies more in this family, and the variation is worth knowing:
 

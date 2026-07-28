@@ -70,9 +70,26 @@ The **NetBird, Tailscale and Netskope** integrations are the exception. They ide
 devices by an identity that only exists inside the provider's own client, so those
 guides add device-side requirements: the provider's client must be installed and
 connected, and the EDAMAME agent must run with elevated privileges to read the
-identity out of it. A device that fails either requirement is silently skipped — it
-looks exactly like a device that has no client at all. If devices are compliant in
-EDAMAME but never reach the provider, that checklist is the place to start.
+identity out of it.
+
+**There is no fallback to the IP or MAC address for these three.** EDAMAME does hold
+both for every device, but neither means anything to a provider that addresses devices
+by its own identifier, so a device that fails either requirement is not addressable at
+all. What that costs the device depends on the provider's enforcement model, and it is
+never nothing:
+
+* **NetBird** — the device is left out of the group EDAMAME rewrites, so it never
+  receives what membership grants.
+* **Tailscale** — the device is not in the compliant set, and EDAMAME deauthorizes
+  every authorized device that is not. A working device therefore gets kicked off the
+  tailnet, not merely passed over.
+* **Netskope** — the device is never tagged, so under the allow-on-tag policy the
+  guide recommends it is denied.
+
+All three fail towards denial rather than towards access, so a broken agent cannot
+quietly leave a device authorized. The cost is that the symptom looks identical to a
+device that never ran the provider's client. If devices are compliant in EDAMAME but
+never reach the provider, that checklist is the place to start.
 
 Netskope additionally has no Linux support, because its Linux client does not expose the
 device identifier the integration needs. See that guide's prerequisites.
