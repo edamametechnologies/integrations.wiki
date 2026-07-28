@@ -18,8 +18,10 @@ Before proceeding, ensure that you meet the following requirements:
 * **FortiGate appliance** running FortiOS 6.4 or later, with an administrator
   account that can create REST API administrators and firewall objects.
 * **Management interface reachable from EDAMAME.** The EDAMAME backend calls the
-  FortiGate REST API directly, so the management interface must be reachable from
-  the internet, or exposed through whatever ingress path your network uses.
+  FortiGate REST API directly, so the management interface needs an ingress path
+  from outside. That can be direct exposure — narrowed by the trusted-host setting
+  in Step 1 — or a reverse proxy in front of it, with the integration pointed at the
+  proxy. EDAMAME only needs a reachable HTTPS endpoint speaking the FortiGate API.
 * **Devices on a Layer 2 segment the FortiGate sees.** MAC address objects only
   match when the FortiGate observes the device's MAC directly — that is, on a
   directly attached interface or VLAN. Devices behind another router present that
@@ -42,7 +44,9 @@ administrator, rather than with a person's credentials.
    * **Administrator profile** — the profile from step 1
    * **PKI Group** — disabled
    * **Trusted Hosts** — restrict to the addresses EDAMAME calls from if your
-     policy requires it, otherwise leave permissive
+     policy requires it, otherwise leave permissive. If you put a reverse proxy in
+     front of the management interface, this must allow the *proxy's* address, since
+     that is what the FortiGate sees as the client
 4. Save. FortiGate displays the **API key exactly once**. Copy it and store it
    securely — you will need it in Step 4, and it cannot be retrieved later.
 

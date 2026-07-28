@@ -132,18 +132,28 @@ What to watch for:
   another router carries that router's MAC, and the match silently fails. This is a
   property of MAC matching, not of the integration, and it is the single most common
   reason a device is compliant in EDAMAME yet unmatched on the wire.
-* **The appliance has to be reachable from EDAMAME.** This is the awkward part of
-  integrating on-premise equipment: EDAMAME's backend calls the device's management
-  API, so that interface must be reachable from outside, through whatever ingress
-  path your network provides. Restrict the API account to the addresses EDAMAME
-  calls from rather than leaving management open.
+* **The appliance has to be reachable from EDAMAME.** EDAMAME's backend calls the
+  management API, so that interface needs an ingress path from outside. Exposing it
+  directly is one option, and restricting the API account to the addresses EDAMAME
+  calls from keeps that narrow. The other is to put a reverse proxy in front of it
+  and point the integration at the proxy — the same approach used for self-hosted
+  Netbird instances. Either way the engine only needs a reachable HTTPS endpoint that
+  speaks the vendor's API; it does not care what sits in front of it.
 * **Self-signed certificates are normal here.** Management interfaces rarely carry a
   publicly trusted certificate, so the engine can be told to accept the presented
   certificate without validating it. This is safe on a management path you control
   and would otherwise block the integration entirely.
-* **Randomized MAC addresses break the key.** Devices that rotate their MAC per
-  network — the default on current mobile operating systems — will not match
-  stably. Disable randomization for the corporate SSID.
+* **Randomized MAC addresses are handled, but cost a propagation delay.** The agent
+  re-reads the MAC of the default-route interface continuously, exactly as it does
+  the IP, and reports it on the next score report. A rotation therefore updates the
+  existing address object rather than orphaning it — the object is named after the
+  device, not after its MAC. What it does cost is a window of a few minutes between
+  the device joining a network under a new MAC and the appliance learning it, during
+  which the old object no longer matches. Disabling randomization for the corporate
+  SSID removes that window but is not required for the integration to work.
+* **Mobile devices have no MAC to match.** The agent reports an empty MAC on iOS and
+  Android, so this archetype cannot cover them at all. That is a platform
+  restriction rather than a configuration one.
 
 ---
 
