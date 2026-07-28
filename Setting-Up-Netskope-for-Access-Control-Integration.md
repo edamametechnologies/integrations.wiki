@@ -53,8 +53,10 @@ This integration matches devices by their Netskope device identity, which EDAMAM
   * On Linux and in CI, `edamame_posture` must be running as **root** (which is how the packaged service runs by default).
 
 > **Linux devices cannot be tagged.** The Netskope Linux client does not expose a provisioning device UID, so EDAMAME cannot build the device identity Netskope requires. Linux devices are silently skipped even when they are fully compliant and running the Netskope Client. With the recommended allow-on-tag policy of Step 3 this means Linux devices are never granted access, so either exclude them from the policy that drives this integration or grant them access by another means.
+>
+> Netskope itself tags Linux devices like any other — the gap is that EDAMAME cannot name them. This is a known limitation rather than a permanent one: resolving the UID from Netskope's own device inventory instead of from the endpoint would close it. Until that ships, treat Linux as out of scope for this integration.
 
-A device that fails any of these requirements reports no Netskope identity, and there is **no fallback to its IP or MAC address** — Netskope's API addresses devices by the user key and device UID above and by nothing else. Such a device is skipped, which looks exactly like a device that has no Netskope Client at all. It is never tagged, so under the allow-on-tag policy of Step 3 it is denied rather than accidentally allowed.
+A device that fails any of these requirements reports no Netskope identity, and there is **no fallback to its IP or MAC address** — the tag endpoints address a device by the user key and device UID above and by nothing else. Such a device is skipped, which looks exactly like a device that has no Netskope Client at all. It is never tagged, so under the allow-on-tag policy of Step 3 it is denied rather than accidentally allowed.
 
 ---
 
