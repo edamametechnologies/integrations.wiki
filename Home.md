@@ -20,10 +20,7 @@ Access* in EDAMAME Hub, which does not always match the vendor's current product
 | NetBird | `Netbird` | [Setting Up Netbird for Access Control Integration](Setting-Up-Netbird-for-Access-Control-Integration) |
 | Tailscale | `Tailscale` | [Setting Up Tailscale for Access Control Integration](Setting-Up-Tailscale-for-Access-Control-Integration) |
 | Fortinet FortiGate | `Fortigate` | [Setting Up Fortigate for Access Control Integration](Setting-Up-Fortigate-for-Access-Control-Integration) |
-| Netskope | `Netskope` (not yet available) | [Setting Up Netskope for Access Control Integration](Setting-Up-Netskope-for-Access-Control-Integration) |
-
-Netskope is documented ahead of its release: the Netskope-side configuration can be
-prepared now, but the provider is not yet selectable in EDAMAME Hub.
+| Netskope | `Netskope` | [Setting Up Netskope for Access Control Integration](Setting-Up-Netskope-for-Access-Control-Integration) |
 
 ## Building your own integration
 

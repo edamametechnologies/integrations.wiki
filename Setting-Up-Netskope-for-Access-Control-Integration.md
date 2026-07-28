@@ -13,8 +13,6 @@ EDAMAME applies the device tag
 
 EDAMAME labels; Netskope enforces. That split means the integration is inert until you complete the Netskope-side chain in Step 3, and it also means you keep full control of the enforcement decision.
 
-> **Availability.** Netskope is not yet selectable in EDAMAME Hub. This guide is published ahead of the release so the Netskope-side configuration can be prepared in advance. Steps 1 to 3 are entirely within your Netskope tenant and are safe to complete now; Step 4 becomes available when Netskope appears in the *Add Conditional Access* provider list.
-
 ---
 
 # Prerequisites
@@ -70,9 +68,22 @@ Copy the token and keep it secure — you will need it in Steps 2 and 4.
 
 # Step 2: Create the Device Tag
 
-Create the tag however your tenant exposes it — the console, Cloud Exchange, or the device-tag API directly. What matters is that it is a **device tag** and that you know its exact name.
+Create the tag in the device-tag catalog (not under Device Classification) and note its exact name. You can do this from the Netskope console or from the API.
 
-Creating it through the API avoids any ambiguity with Device Classification:
+## Option A: Netskope console (recommended)
+
+1. In the Netskope console, go to **Settings → Devices**.
+2. Open any device.
+3. Open the **Select tags** control, then click **Manage**.
+4. In the **Manage Tags** dialog, click **+ Add**, enter the tag name, and save.
+
+<img width="960" alt="Netskope Manage Tags dialog" src="https://raw.githubusercontent.com/wiki/edamametechnologies/integrations/images/netskope/manage-tags.png" />
+
+The dialog lists existing device tags and how many devices, steering configurations, and device classifications use each one. That is the catalog EDAMAME resolves against in Step 4.
+
+## Option B: Device-tag API
+
+Creating the tag through the API avoids any ambiguity with Device Classification:
 
 ```bash
 curl -X POST "https://your-tenant.goskope.com/api/v2/devices/device/tags" \
@@ -124,26 +135,50 @@ Validate the chain with one device before rolling the policy out broadly.
 
 1. Visit [EDAMAME Hub](https://hub.edamame.tech).
 2. Select your **domain**.
-3. Navigate to the **Access Control** section.
-4. Open the **Integrations** tab.
-5. Go to the **Conditional Access** tab.
-6. Click **Add Conditional Access** and select **Netskope**.
-7. Fill in the following details:
+3. Open **Policies**, then the **Conditional access** tab.
+4. Click **Create conditional access** and select **Netskope**.
 
-   | Field | Value |
-   |-------|-------|
-   | **Base URL** | Your tenant hostname, for example `your-tenant.goskope.com` |
-   | **Access Token** | The token from Step 1 |
-   | **Tag Name** | The tag name from Step 2 |
+<img width="960" alt="Create conditional access — Netskope" src="https://raw.githubusercontent.com/wiki/edamametechnologies/integrations/images/netskope/create-conditional-access.png" />
 
-8. Click **Test and create conditional access**.
+5. Fill in the following details:
 
-Two details about **Base URL**:
+   | Field | Type | Value |
+   |-------|------|-------|
+   | **Name** | — | A label for this integration in Hub |
+   | **baseUrl** | Variable | Your tenant hostname, for example `your-tenant.goskope.com` |
+   | **accessToken** | Secret | The token from Step 1 |
+   | **tagName** | Variable | The exact device-tag name from Step 2 |
+
+6. Click **Test and create conditional access**.
+
+Two details about **baseUrl**:
 
 * Enter the **hostname only**, with no `https://` prefix and no trailing path. EDAMAME adds the scheme and the API path itself, so a full URL produces a malformed request.
 * The field is pre-filled with a default that is **not your tenant**. Replace it with your own hostname.
 
 The tag name is matched **case-insensitively**, but spelling and spaces must match exactly. Creation validates the token, the tenant hostname, and the tag name together, so a failure at this step means one of those three is wrong — the integration is not created in a half-configured state.
+
+After creation, the conditional-access detail page shows the stored secrets (`accessToken`, and the resolved `tagId`) and variables (`tagName`, `baseUrl`):
+
+<img width="960" alt="Conditional access detail for Netskope" src="https://raw.githubusercontent.com/wiki/edamametechnologies/integrations/images/netskope/conditional-access-detail.png" />
+
+---
+
+# Step 5: Attach the Conditional Access to a Policy
+
+1. Still in **Policies**, open the **Policies** tab and click **Create a policy** (or edit an existing one).
+2. Configure the conditions devices must satisfy (for example a minimum score).
+3. Link the Netskope conditional access from Step 4 to that policy.
+
+The Policies list then shows the policy with its linked Netskope conditional access:
+
+<img width="960" alt="Policies list with a Netskope policy" src="https://raw.githubusercontent.com/wiki/edamametechnologies/integrations/images/netskope/policies-list.png" />
+
+Opening the policy shows compliance counts, the linked conditional access, and the conditions:
+
+<img width="960" alt="Policy details for a Netskope-backed policy" src="https://raw.githubusercontent.com/wiki/edamametechnologies/integrations/images/netskope/policy-detail.png" />
+
+From this point on, devices that satisfy the policy receive the Netskope tag; devices that fall out of compliance lose it. Enforcement still depends on the Netskope-side chain from Step 3.
 
 ---
 
@@ -167,7 +202,7 @@ Re-tagging is automatic: once a device returns to compliance, the next update re
 
 # Troubleshooting
 
-**The integration will not create.** The failure is in the token, the tenant hostname, or the tag name. Check that the tag exists as a **device tag** (not a device classification), that the spelling and spaces match, that the token carries device-tag read and write access, and that Base URL is a bare hostname with no `https://`.
+**The integration will not create.** The failure is in the token, the tenant hostname, or the tag name. Check that the tag exists as a **device tag** (not a device classification), that the spelling and spaces match, that the token carries device-tag read and write access, and that baseUrl is a bare hostname with no `https://`.
 
 **Devices are compliant in EDAMAME but never get tagged.** The device is reporting no Netskope identity, and is being skipped silently. Work through the device-side checklist under *Prerequisites*: the Netskope Client installed **and enrolled**, and EDAMAME running elevated. If only the Linux devices are affected, check the agent version — see the note under *Prerequisites*.
 
