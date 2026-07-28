@@ -20,6 +20,10 @@ Access* in EDAMAME Hub, which does not always match the vendor's current product
 | NetBird | `Netbird` | [Setting Up Netbird for Access Control Integration](Setting-Up-Netbird-for-Access-Control-Integration) |
 | Tailscale | `Tailscale` | [Setting Up Tailscale for Access Control Integration](Setting-Up-Tailscale-for-Access-Control-Integration) |
 | Fortinet FortiGate | `Fortigate` | [Setting Up Fortigate for Access Control Integration](Setting-Up-Fortigate-for-Access-Control-Integration) |
+| Netskope | `Netskope` (not yet available) | [Setting Up Netskope for Access Control Integration](Setting-Up-Netskope-for-Access-Control-Integration) |
+
+Netskope is documented ahead of its release: the Netskope-side configuration can be
+prepared now, but the provider is not yet selectable in EDAMAME Hub.
 
 ## Building your own integration
 
@@ -42,10 +46,14 @@ primitives. It is worth knowing which model applies before you choose one:
 * **Device authorization providers** — Tailscale. EDAMAME authorizes and deauthorizes
   devices directly, across the whole tailnet. Read that guide's prerequisites before
   enabling it.
+* **Device tagging providers** — Netskope. EDAMAME only applies and removes a tag on
+  compliant devices; your own Netskope policy, keyed on that tag, makes the access
+  decision. Nothing is enforced until you build that policy chain.
 
-In every case EDAMAME replaces the whole list or membership on each update rather than
-adding entries incrementally, so manual entries you add on the provider side will be
-removed. Keep manual exceptions in a separate list, group, or rule.
+Apart from Netskope, EDAMAME replaces the whole list or membership on each update rather
+than adding entries incrementally, so manual entries you add on the provider side will be
+removed. Keep manual exceptions in a separate list, group, or rule. Netskope is the
+exception: it updates one device at a time and preserves tags applied by other tools.
 
 ## Device-side requirements
 
@@ -54,10 +62,13 @@ already knows, so they need nothing installed beyond the EDAMAME agent itself. T
 same is true of FortiGate, which matches on the device's MAC address — though the
 FortiGate itself has to be on a network segment where it observes that MAC directly.
 
-The **NetBird and Tailscale** integrations are the exception. They identify devices by
-a mesh peer identity that only exists inside the provider's own client, so those two
+The **NetBird, Tailscale and Netskope** integrations are the exception. They identify
+devices by an identity that only exists inside the provider's own client, so those
 guides add device-side requirements: the provider's client must be installed and
 connected, and the EDAMAME agent must run with elevated privileges to read the
 identity out of it. A device that fails either requirement is silently skipped — it
 looks exactly like a device that has no client at all. If devices are compliant in
 EDAMAME but never reach the provider, that checklist is the place to start.
+
+Netskope additionally has no Linux support, because its Linux client does not expose the
+device identifier the integration needs. See that guide's prerequisites.

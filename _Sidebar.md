@@ -11,6 +11,7 @@
 * [NetBird](Setting-Up-Netbird-for-Access-Control-Integration)
 * [Tailscale](Setting-Up-Tailscale-for-Access-Control-Integration)
 * [FortiGate](Setting-Up-Fortigate-for-Access-Control-Integration)
+* [Netskope](Setting-Up-Netskope-for-Access-Control-Integration)
 
 **Reference**
 

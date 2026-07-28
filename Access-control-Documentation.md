@@ -24,3 +24,4 @@ Setup guides for individual providers:
 | NetBird | `Netbird` | [Guide](Setting-Up-Netbird-for-Access-Control-Integration) |
 | Tailscale | `Tailscale` | [Guide](Setting-Up-Tailscale-for-Access-Control-Integration) |
 | Fortinet FortiGate | `Fortigate` | [Guide](Setting-Up-Fortigate-for-Access-Control-Integration) |
+| Netskope | `Netskope` (not yet available) | [Guide](Setting-Up-Netskope-for-Access-Control-Integration) |
