@@ -91,8 +91,9 @@ quietly leave a device authorized. The cost is that the symptom looks identical 
 device that never ran the provider's client. If devices are compliant in EDAMAME but
 never reach the provider, that checklist is the place to start.
 
-Netskope additionally has no Linux support, because its Linux client does not expose the
-device identifier the integration needs. See that guide's prerequisites.
+Netskope on Linux additionally needs a recent EDAMAME agent: reading the device
+identifier there was added after the integration shipped. See that guide's
+prerequisites.
 
 The reasoning behind these differences — why one provider matches on a public IP,
 another on a MAC address, and another on an identity issued by its own client — is

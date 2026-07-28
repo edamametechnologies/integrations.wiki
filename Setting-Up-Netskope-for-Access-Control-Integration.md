@@ -46,15 +46,13 @@ This integration matches devices by their Netskope device identity, which EDAMAM
   |----------|----------------------|------------|
   | macOS | `/Library/Application Support/Netskope/STAgent/nsconfig.json` | `/Library/Preferences/com.netskope.provisioning.plist` |
   | Windows | `C:\ProgramData\netskopestagent\nsconfig.json` | `HKLM\SOFTWARE\NetSkope\Provisioning` |
-  | Linux | `/opt/netskope/stagent/nsconfig.json` | not available |
+  | Linux | `/opt/netskope/stagent/nsconfig.json` | `/opt/netskope/stagent/provisioning` |
 
-* **EDAMAME runs with elevated privileges.** Both device-UID stores are root- or system-owned. In practice:
+* **EDAMAME runs with elevated privileges.** Every device-UID store above is root- or system-owned. In practice:
   * On macOS and Windows, the **EDAMAME helper must be installed and running** alongside the EDAMAME Security app.
   * On Linux and in CI, `edamame_posture` must be running as **root** (which is how the packaged service runs by default).
 
-> **Linux devices cannot be tagged.** The Netskope Linux client does not expose a provisioning device UID, so EDAMAME cannot build the device identity Netskope requires. Linux devices are silently skipped even when they are fully compliant and running the Netskope Client. With the recommended allow-on-tag policy of Step 3 this means Linux devices are never granted access, so either exclude them from the policy that drives this integration or grant them access by another means.
->
-> Netskope itself tags Linux devices like any other — the gap is that EDAMAME cannot name them. This is a known limitation rather than a permanent one: resolving the UID from Netskope's own device inventory instead of from the endpoint would close it. Until that ships, treat Linux as out of scope for this integration.
+> **Linux requires a recent EDAMAME release.** Support for reading the device UID on Linux was added after this integration first shipped. On an older agent, Linux devices report no device identity and are never tagged — under the allow-on-tag policy of Step 3 they are then denied. If your fleet includes Linux, confirm the agent version before enabling the policy.
 
 A device that fails any of these requirements reports no Netskope identity, and there is **no fallback to its IP or MAC address** — the tag endpoints address a device by the user key and device UID above and by nothing else. Such a device is skipped, which looks exactly like a device that has no Netskope Client at all. It is never tagged, so under the allow-on-tag policy of Step 3 it is denied rather than accidentally allowed.
 
@@ -114,7 +112,7 @@ A tag on its own enforces nothing. To turn it into an access decision:
 2. Create or edit a **Real-time Policy** that references that classification.
 3. Choose the polarity of the rule.
 
-**Use allow-on-tag.** Because EDAMAME tags compliant devices, the natural rule is *allow when the tag is present* (equivalently, *block when it is absent*). Every failure mode then lands on the safe side: a device with no EDAMAME agent, a device whose Netskope Client is not enrolled, a Linux device, or an EDAMAME outage all leave the device untagged, and therefore blocked.
+**Use allow-on-tag.** Because EDAMAME tags compliant devices, the natural rule is *allow when the tag is present* (equivalently, *block when it is absent*). Every failure mode then lands on the safe side: a device with no EDAMAME agent, a device whose Netskope Client is not enrolled, or an EDAMAME outage all leave the device untagged, and therefore blocked.
 
 The inverse — treating the tag as a block signal — inverts the meaning of the tag and blocks exactly the devices that passed your policy. It also fails open: anything EDAMAME never reaches stays untagged and keeps its access.
 
@@ -171,7 +169,7 @@ Re-tagging is automatic: once a device returns to compliance, the next update re
 
 **The integration will not create.** The failure is in the token, the tenant hostname, or the tag name. Check that the tag exists as a **device tag** (not a device classification), that the spelling and spaces match, that the token carries device-tag read and write access, and that Base URL is a bare hostname with no `https://`.
 
-**Devices are compliant in EDAMAME but never get tagged.** The device is reporting no Netskope identity, and is being skipped silently. Work through the device-side checklist under *Prerequisites*: the Netskope Client installed **and enrolled**, EDAMAME running elevated, and the platform supported. Linux is expected to fail here.
+**Devices are compliant in EDAMAME but never get tagged.** The device is reporting no Netskope identity, and is being skipped silently. Work through the device-side checklist under *Prerequisites*: the Netskope Client installed **and enrolled**, and EDAMAME running elevated. If only the Linux devices are affected, check the agent version — see the note under *Prerequisites*.
 
 **The tag is applied but access does not change.** The Netskope-side chain from Step 3 is incomplete. Confirm the Device Classification rule matches the tag, and that a Real-time Policy references that classification.
 
