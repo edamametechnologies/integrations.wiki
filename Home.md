@@ -30,7 +30,11 @@ prepared now, but the provider is not yet selectable in EDAMAME Hub.
 If your provider is not listed above, EDAMAME can drive any HTTP or GraphQL API
 through a JSON configuration:
 
-* [Comprehensive JSON Configuration Guide for IP Allow List Management](Comprehensive-JSON-Configuration-Guide-for-IP-Allow-List-Management)
+* [Integration principles and architecture](Integration-principles-and-architecture) —
+  how an integration works, which device identifier to key on, and what a provider's
+  API has to offer before it can be integrated at all. Start here.
+* [Comprehensive JSON Configuration Guide for IP Allow List Management](Comprehensive-JSON-Configuration-Guide-for-IP-Allow-List-Management) —
+  the configuration schema reference.
 
 ## How enforcement differs by provider
 
@@ -72,3 +76,7 @@ EDAMAME but never reach the provider, that checklist is the place to start.
 
 Netskope additionally has no Linux support, because its Linux client does not expose the
 device identifier the integration needs. See that guide's prerequisites.
+
+The reasoning behind these differences — why one provider matches on a public IP,
+another on a MAC address, and another on an identity issued by its own client — is
+covered in [Integration principles and architecture](Integration-principles-and-architecture).

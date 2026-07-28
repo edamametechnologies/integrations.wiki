@@ -4,6 +4,11 @@ Welcome to the detailed guide on creating JSON configurations for effectively ma
 
 Our platform provides a flexible way to manage IP/MAC allow lists by allowing users to create custom JSON configurations. These configurations can specify actions to add or delete IP/MAC addresses based on dynamic user information and environmental variables. Whether you're using REST or GraphQL APIs, this guide will assist you in setting up your configuration accurately.
 
+This page is the schema reference. If you have not yet decided which device
+identifier your provider should match on, or whether it can be integrated at all,
+read [Integration principles and architecture](Integration-principles-and-architecture)
+first — it covers the design decisions this schema then expresses.
+
 ## **JSON Configuration Structure**
 
 The heart of managing allow lists is the JSON configuration you create. This JSON outlines the criteria and actions for adding or removing entries from the allow list, tailored to specific events or criteria like user information changes.

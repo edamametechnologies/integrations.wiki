@@ -9,6 +9,9 @@ various external providers within our ecosystem.
 
 * **[Browse all setup guides](Home)** — one guide per provider, including which name
   to select in EDAMAME Hub and how enforcement behaves once the integration is live.
+* **[Integration principles and architecture](Integration-principles-and-architecture)**
+  — how an integration works end to end, which device identifier to key on, and what a
+  provider's API has to offer before it can be integrated.
 * **[Build a custom integration](Comprehensive-JSON-Configuration-Guide-for-IP-Allow-List-Management)**
   — drive any HTTP or GraphQL API from a JSON configuration when your provider is not
   listed.

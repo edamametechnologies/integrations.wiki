@@ -15,6 +15,7 @@
 
 **Reference**
 
+* [Integration principles and architecture](Integration-principles-and-architecture)
 * [JSON configuration guide](Comprehensive-JSON-Configuration-Guide-for-IP-Allow-List-Management)
 
 **Links**
